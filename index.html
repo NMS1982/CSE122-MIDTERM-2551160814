@@ -19,7 +19,7 @@
           <a class="text-dark" href="#checkout">Liên hệ</a>
         </nav>
         <a class="btn btn-outline-success btn-sm" href="#cart">
-          Giỏ hàng <span class="badge bg-success rounded-pill">0</span>
+          Giỏ hàng <span class="badge bg-success rounded-pill" id="cartCount">0</span>
         </a>
       </div>
     </header>
@@ -47,7 +47,14 @@
                 <h3 class="card-title h5">Gói Gym Cơ bản</h3>
                 <p>Tập luyện tại phòng gym hiện đại.</p>
                 <p class="text-success fw-bold">699.000 đ</p>
-                <button class="btn btn-success mt-auto" type="button">
+                <button
+                  class="btn btn-success mt-auto add-to-cart"
+                  data-id="gym"
+                  data-name="Gói Gym Cơ bản"
+                  data-price="699000"
+                  data-image="assets/images/item-01.jpg"
+                  type="button"
+                >
                   + Thêm vào giỏ
                 </button>
               </div>
@@ -64,7 +71,14 @@
                 <h3 class="card-title h5">Gói Yoga Thư giãn</h3>
                 <p>Cân bằng cơ thể và giảm căng thẳng.</p>
                 <p class="text-success fw-bold">799.000 đ</p>
-                <button class="btn btn-success mt-auto" type="button">
+                <button
+                  class="btn btn-success mt-auto add-to-cart"
+                  data-id="yoga"
+                  data-name="Gói Yoga Thư giãn"
+                  data-price="799000"
+                  data-image="assets/images/item-02.jpg"
+                  type="button"
+                >
                   + Thêm vào giỏ
                 </button>
               </div>
@@ -81,7 +95,14 @@
                 <h3 class="card-title h5">Gói PT Cá nhân</h3>
                 <p>Huấn luyện 1:1 theo mục tiêu riêng.</p>
                 <p class="text-success fw-bold">1.990.000 đ</p>
-                <button class="btn btn-success mt-auto" type="button">
+                <button
+                  class="btn btn-success mt-auto add-to-cart"
+                  data-id="pt"
+                  data-name="Gói PT Cá nhân"
+                  data-price="1990000"
+                  data-image="assets/images/item-03.jpg"
+                  type="button"
+                >
                   + Thêm vào giỏ
                 </button>
               </div>
@@ -108,14 +129,20 @@
                           <th></th>
                         </tr>
                       </thead>
-                      <tbody></tbody>
+                      <tbody id="cartItems"></tbody>
                     </table>
                   </div>
                   <div class="d-flex justify-content-between align-items-center">
-                    <button class="btn btn-outline-secondary btn-sm" type="button">
+                    <button
+                      class="btn btn-outline-secondary btn-sm"
+                      id="clearCart"
+                      type="button"
+                    >
                       Xóa giỏ hàng
                     </button>
-                    <p class="mb-0 fw-bold">Tổng tiền: 0 đ</p>
+                    <p class="mb-0 fw-bold">
+                      Tổng tiền: <span id="cartTotal">0 đ</span>
+                    </p>
                   </div>
                 </div>
               </section>
@@ -124,7 +151,7 @@
               <section class="card h-100">
                 <div class="card-body">
                   <h2 class="h4">Thông tin đăng ký</h2>
-                  <form>
+                  <form id="registrationForm" novalidate>
                     <label class="form-label" for="contactName">Họ và tên *</label>
                     <input
                       class="form-control mb-3"
@@ -158,6 +185,7 @@
                     <button class="btn btn-success w-100" type="submit">
                       Đăng ký
                     </button>
+                    <p id="formMessage" class="mt-2 mb-0" aria-live="polite"></p>
                   </form>
                 </div>
               </section>
